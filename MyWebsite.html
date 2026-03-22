@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIOLET | Premium Apparel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-black: #121212;
+            --accent-gold: #c5a059;
+            --soft-white: #fafafa;
+            --gray-light: #f4f4f4;
+            --border-color: #e0e0e0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--soft-white);
+            color: var(--primary-black);
+            overflow-x: hidden;
+        }
+
+        h1, h2, .logo { font-family: 'Bodoni Moda', serif; }
+
+        /* --- Header & Navigation --- */
+        header {
+            background: white;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .top-bar {
+            background: var(--primary-black);
+            color: white;
+            text-align: center;
+            font-size: 0.7rem;
+            padding: 8px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        nav {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            padding: 1.5rem 5%;
+        }
+
+        .nav-links { list-style: none; display: flex; gap: 2rem; }
+        .nav-links.right { justify-content: flex-end; }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary-black);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--accent-gold); }
+
+        .logo { font-size: 2.2rem; font-weight: 700; letter-spacing: -1px; }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            background: #e9e9e9; /* Placeholder for high-res campaign shot */
+            position: relative;
+            padding: 0 10%;
+        }
+
+        .hero-content { max-width: 500px; z-index: 2; }
+        .hero h1 { font-size: 4.5rem; line-height: 1.1; margin-bottom: 1.5rem; }
+        
+        .btn {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: var(--primary-black);
+            color: white;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            transition: all 0.4s ease;
+            border: 1px solid var(--primary-black);
+        }
+
+        .btn:hover { background: transparent; color: var(--primary-black); }
+
+        /* --- Featured Categories --- */
+        .categories {
+            display: flex;
+            padding: 4rem 2rem;
+            gap: 1.5rem;
+        }
+
+        .cat-card {
+            flex: 1;
+            height: 600px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: flex-end;
+            padding: 2rem;
+            color: white;
+            text-decoration: none;
+            position: relative;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .cat-card:hover { transform: scale(1.02); }
+        .cat-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.4), transparent);
+        }
+
+        .cat-card h2 { z-index: 1; font-size: 2rem; }
+
+        /* --- Product Grid --- */
+        .container { padding: 6rem 10%; }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 3rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem 1.5rem;
+        }
+
+        .product-item { cursor: pointer; position: relative; }
+        .product-img {
+            width: 100%;
+            aspect-ratio: 3/4;
+            background: var(--gray-light);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .product-img img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .product-item:hover .product-img img { transform: scale(1.1); }
+
+        .product-info h4 { font-weight: 400; margin-bottom: 0.5rem; }
+        .product-info .price { color: #666; font-size: 0.9rem; }
+
+        /* --- Newsletter --- */
+        .newsletter {
+            background: #fff;
+            padding: 6rem 10%;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .newsletter input {
+            padding: 1rem;
+            width: 300px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: white;
+            padding: 5rem 10% 2rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        footer h5 { text-transform: uppercase; margin-bottom: 1.5rem; font-size: 0.8rem; letter-spacing: 1px; }
+        footer ul { list-style: none; }
+        footer ul li { margin-bottom: 0.8rem; }
+        footer ul li a { text-decoration: none; color: #666; font-size: 0.85rem; }
+
+        @media (max-width: 768px) {
+            nav { grid-template-columns: 1fr 1fr; }
+            .nav-links { display: none; }
+            .categories { flex-direction: column; }
+            footer { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">Complimentary Global Shipping on Orders Over $250</div>
+
+    <header>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#">Shop All</a></li>
+                <li><a href="#">Collections</a></li>
+                <li><a href="#">Editorial</a></li>
+            </ul>
+            <div class="logo">AVANT-GARDE</div>
+            <ul class="nav-links right">
+                <li><a href="#">Search</a></li>
+                <li><a href="#">Account</a></li>
+                <li><a href="#">Cart (0)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p style="text-transform: uppercase; letter-spacing: 3px; font-size: 0.7rem; margin-bottom: 1rem;">Spring Summer '26</p>
+            <h1>The Art of Structure</h1>
+            <p style="margin-bottom: 2.5rem; color: #444;">Redefining modern tailoring through sustainable textiles and architectural silhouettes.</p>
+            <a href="#" class="btn">Explore The Lookbook</a>
+        </div>
+    </section>
+
+    <section class="categories">
+        <a href="#" class="cat-card" style="background-image: url('https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=80');">
+            <h2>Womenswear</h2>
+        </a>
+        <a href="#" class="cat-card" style="background-image: url('https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80');">
+            <h2>Menswear</h2>
+        </a>
+        <a href="#" class="cat-card" style="background-image: url('https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=800&q=80');">
+            <h2>Accessories</h2>
+        </a>
+    </section>
+
+    <div class="container">
+        <div class="section-header">
+            <h2 style="font-size: 2.5rem;">New Arrivals</h2>
+            <a href="#" style="color: black; font-size: 0.8rem; text-transform: uppercase;">View All</a>
+        </div>
+        
+        <div class="grid">
+            <div class="product-item">
+                <div class="product-img"><img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=500&q=80" alt="Product"></div>
+                <div class="product-info">
+                    <h4>Structure Wool Blazer</h4>
+                    <p class="price">$420.00</p>
+                </div>
+            </div>
+            <div class="product-item">
+                <div class="product-img"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=500&q=80" alt="Product"></div>
+                <div class="product-info">
+                    <h4>Minimalist Silk Dress</h4>
+                    <p class="price">$310.00</p>
+                </div>
+            </div>
+            <div class="product-item">
+                <div class="product-img"><img src="https://images.unsplash.com/photo-1534030347209-467a5b0ad3e6?auto=format&fit=crop&w=500&q=80" alt="Product"></div>
+                <div class="product-info">
+                    <h4>Canvas Tote Bag</h4>
+                    <p class="price">$150.00</p>
+                </div>
+            </div>
+            <div class="product-item">
+                <div class="product-img"><img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=500&q=80" alt="Product"></div>
+                <div class="product-info">
+                    <h4>Leather Chelsea Boots</h4>
+                    <p class="price">$280.00</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="newsletter">
+        <h2 style="margin-bottom: 1rem;">Join The Circle</h2>
+        <p style="margin-bottom: 2rem; color: #666;">Be the first to know about new collection drops and private sales.</p>
+        <form>
+            <input type="email" placeholder="Email Address">
+            <button type="submit" class="btn" style="padding: 1rem 2rem;">Subscribe</button>
+        </form>
+    </section>
+
+    <footer>
+        <div>
+            <div class="logo" style="margin-bottom: 1.5rem;">VIOLET</div>
+            <p style="color: #666; font-size: 0.9rem;">Modernity in every stitch. We craft timeless pieces for the contemporary wardrobe.</p>
+        </div>
+        <div>
+            <h5>Shop</h5>
+            <ul>
+                <li><a href="#">New Arrivals</a></li>
+                <li><a href="#">Best Sellers</a></li>
+                <li><a href="#">Sale</a></li>
+            </ul>
+        </div>
+        <div>
+            <h5>Support</h5>
+            <ul>
+                <li><a href="#">Shipping & Returns</a></li>
+                <li><a href="#">Contact Us</a></li>
+                <li><a href="#">Size Guide</a></li>
+            </ul>
+        </div>
+        <div>
+            <h5>Legal</h5>
+            <ul>
+                <li><a href="#">Terms of Service</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+            </ul>
+        </div>
+    </footer>
+
+</body>
+</html>
